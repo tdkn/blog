@@ -115,7 +115,6 @@ export const ActionCommands = ({ setIsOpen }: ActionCommandsProps) => {
     <CommandGroup heading="Actions">
       {actionItems.map((item) => (
         <CommandItem
-          className="py-2"
           key={item.id}
           keywords={[item.label, item.description]}
           onSelect={() => {
@@ -123,16 +122,11 @@ export const ActionCommands = ({ setIsOpen }: ActionCommandsProps) => {
           }}
           value={`${item.label} ${item.description}`}
         >
-          <div className="flex size-8 items-center justify-center rounded-lg bg-secondary text-secondary-foreground">
-            {item.icon}
-          </div>
-          <div className="flex-1">
-            <div className="flex items-center gap-1 font-medium">
-              {item.label}
-              {copied === item.id.split("-")[1] && <CheckIcon className="text-primary" />}
-            </div>
-            <div className="text-xs text-muted-foreground">{item.description}</div>
-          </div>
+          {item.icon}
+          <span className="flex min-w-0 flex-1 items-center gap-1.5 truncate">
+            {item.label}
+            {copied === item.id.split("-")[1] && <CheckIcon className="text-link" />}
+          </span>
         </CommandItem>
       ))}
     </CommandGroup>

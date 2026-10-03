@@ -1,11 +1,20 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 
 import { CommandMenu } from "~/components/command-menu";
+import { ThemeScript } from "~/components/theme-script";
 import { TooltipProvider } from "~/components/ui/tooltip";
 import { PostsProvider } from "~/contexts/posts-context";
+import { fontVariables } from "~/lib/fonts";
 
 import "~/styles/globals.css";
+
+export const viewport: Viewport = {
+  themeColor: [
+    { color: "#faf9fc", media: "(prefers-color-scheme: light)" },
+    { color: "#12111c", media: "(prefers-color-scheme: dark)" },
+  ],
+};
 
 export const metadata: Metadata = {
   icons: {
@@ -26,7 +35,10 @@ export const metadata: Metadata = {
 };
 
 const RootLayout = ({ children }: { children: React.ReactNode }) => (
-  <html lang="en">
+  <html className={fontVariables} lang="en" suppressHydrationWarning>
+    <head>
+      <ThemeScript />
+    </head>
     <body>
       <Script id="gtm-init" strategy="afterInteractive">
         {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':

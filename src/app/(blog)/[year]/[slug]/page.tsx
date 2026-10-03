@@ -1,6 +1,9 @@
+import { ArrowLeftIcon } from "lucide-react";
 import type { Metadata } from "next";
+import NextLink from "next/link";
 import { notFound } from "next/navigation";
 
+import { Callout } from "~/components/callout";
 import { Deprecated } from "~/components/deprecated";
 import { Profile } from "~/components/profile";
 import { formatDate, formatTimeAgo } from "~/lib/format-date";
@@ -26,22 +29,42 @@ const BlogPostPage = async ({ params }: PageProps) => {
   const { component: Content, post } = entry;
 
   return (
-    <>
-      <header className="border-b pb-8">
-        <h1 className="font-heading text-4xl font-semibold leading-tight">{post.title}</h1>
-        <p className="flex items-center gap-2 pt-5">
-          <span className="text-sm text-muted-foreground">
-            {formatDate(post.date)} ({formatTimeAgo(post.date)})
-          </span>
-          {post.deprecated && <Deprecated />}
+    <article className="mx-auto w-full max-w-[680px]">
+      <header className="flex flex-col border-b pb-8">
+        <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[13px] leading-normal text-subtle">
+          <time dateTime={post.date.toISOString()}>{formatDate(post.date)}</time>
+          <span aria-hidden="true">·</span>
+          <span>{formatTimeAgo(post.date)}</span>
+          {post.deprecated && <Deprecated className="ml-1" />}
         </p>
-        <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground">
-          {post.summary}
-        </p>
+        <h1 className="mt-3 text-[1.75rem] leading-[1.4] font-bold text-balance [font-feature-settings:'palt'] [word-break:auto-phrase] sm:text-4xl sm:leading-[1.4]">
+          {post.title}
+        </h1>
+        {post.summary !== "" && (
+          <p className="mt-4 text-[1.0625rem] leading-[1.9] tracking-[0.02em] text-pretty text-muted-foreground">
+            {post.summary}
+          </p>
+        )}
       </header>
-      <Content />
-      <Profile className="pt-10" />
-    </>
+      <div className="article-body pt-8">
+        {post.deprecated && (
+          <Callout variant="warning">
+            この記事は公開から時間が経っており、内容が古い可能性があります。
+          </Callout>
+        )}
+        <Content />
+      </div>
+      <footer className="mt-16 flex flex-col gap-6 border-t pt-8">
+        <Profile />
+        <NextLink
+          className="inline-flex min-h-11 w-fit items-center gap-1.5 rounded-sm text-sm font-semibold text-link underline-offset-[0.2em] hover:underline"
+          href="/"
+        >
+          <ArrowLeftIcon aria-hidden="true" className="size-4" />
+          Writing
+        </NextLink>
+      </footer>
+    </article>
   );
 };
 

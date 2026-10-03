@@ -1,9 +1,11 @@
 import createMDX from "@next/mdx";
 import type { NextConfig } from "next";
 
+import { rehypePrettyCodeOptions } from "./src/lib/code-highlight";
+
 const withMDX = createMDX({
   options: {
-    rehypePlugins: [["rehype-pretty-code", { theme: "dracula-soft" }]],
+    rehypePlugins: [["rehype-pretty-code", rehypePrettyCodeOptions]],
     remarkPlugins: ["remark-frontmatter", ["remark-mdx-frontmatter", { name: "frontmatter" }]],
   },
 });

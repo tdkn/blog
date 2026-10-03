@@ -8,7 +8,7 @@ import {
   faXTwitter,
 } from "@fortawesome/free-brands-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { ExternalLinkIcon } from "lucide-react";
+import { ArrowUpRightIcon } from "lucide-react";
 
 import { CommandGroup, CommandItem } from "~/components/ui/command";
 
@@ -19,7 +19,6 @@ interface ExternalCommandsProps {
 export const ExternalCommands = ({ setIsOpen }: ExternalCommandsProps) => {
   const externalLinks = [
     {
-      bgColor: "bg-slate-900 dark:bg-slate-800",
       description: "@tdkn",
       icon: <FontAwesomeIcon icon={faGithub} />,
       id: "github",
@@ -27,7 +26,6 @@ export const ExternalCommands = ({ setIsOpen }: ExternalCommandsProps) => {
       url: "https://github.com/tdkn",
     },
     {
-      bgColor: "bg-black",
       description: "@tdkn_",
       icon: <FontAwesomeIcon icon={faXTwitter} />,
       id: "x",
@@ -35,7 +33,6 @@ export const ExternalCommands = ({ setIsOpen }: ExternalCommandsProps) => {
       url: "https://twitter.com/tdkn_",
     },
     {
-      bgColor: "bg-[#00A8E8]",
       description: "@tdkn.bsky.social",
       icon: <FontAwesomeIcon icon={faBluesky} />,
       id: "bluesky",
@@ -43,7 +40,6 @@ export const ExternalCommands = ({ setIsOpen }: ExternalCommandsProps) => {
       url: "https://bsky.app/profile/tdkn.bsky.social",
     },
     {
-      bgColor: "bg-[#6364FF]",
       description: "@tdkn@mastodon.social",
       icon: <FontAwesomeIcon icon={faMastodon} />,
       id: "mastodon",
@@ -51,7 +47,6 @@ export const ExternalCommands = ({ setIsOpen }: ExternalCommandsProps) => {
       url: "https://mastodon.social/@tdkn",
     },
     {
-      bgColor: "bg-[#1877F2]",
       description: "@shun.tedokon",
       icon: <FontAwesomeIcon icon={faFacebook} />,
       id: "facebook",
@@ -66,10 +61,9 @@ export const ExternalCommands = ({ setIsOpen }: ExternalCommandsProps) => {
   };
 
   return (
-    <CommandGroup heading="External Links">
+    <CommandGroup heading="Links">
       {externalLinks.map((link) => (
         <CommandItem
-          className="py-2"
           key={link.id}
           keywords={[link.label, link.description]}
           onSelect={() => {
@@ -77,16 +71,14 @@ export const ExternalCommands = ({ setIsOpen }: ExternalCommandsProps) => {
           }}
           value={link.url}
         >
-          <div
-            className={`flex size-8 items-center justify-center rounded-lg text-white ${link.bgColor}`}
-          >
+          <span className="inline-flex size-4 items-center justify-center text-subtle">
             {link.icon}
-          </div>
-          <div className="flex flex-1 items-center gap-2">
-            <div className="font-medium">{link.label}</div>
-            <div className="text-xs text-muted-foreground">{link.description}</div>
-          </div>
-          <ExternalLinkIcon className="opacity-50" />
+          </span>
+          <span className="flex min-w-0 flex-1 items-baseline gap-2">
+            <span>{link.label}</span>
+            <span className="truncate text-[13px] text-subtle">{link.description}</span>
+          </span>
+          <ArrowUpRightIcon aria-hidden="true" />
         </CommandItem>
       ))}
     </CommandGroup>

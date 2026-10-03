@@ -1,8 +1,7 @@
 import { compareDesc } from "date-fns";
 
-import { PostCard } from "~/components/post-card";
+import { PostIndex } from "~/components/post-index";
 import { Profile } from "~/components/profile";
-import { ZennCard } from "~/components/zenn-card";
 import { getAllPosts } from "~/lib/mdx";
 import { getZennArticles } from "~/lib/zenn";
 
@@ -16,22 +15,15 @@ const HomePage = async () => {
   return (
     <>
       <Profile />
-      <main className="flex flex-col gap-12 pt-10">
-        <section>
-          <div className="mb-5 flex items-end justify-between border-b pb-3">
-            <h1 className="font-heading text-2xl font-semibold">Writing</h1>
-          </div>
-          <div className="grid grid-cols-1 gap-y-3 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
-            {sortedPosts.map((post) =>
-              post.source === "zenn" ? (
-                <ZennCard key={`zenn-${post.slug}`} post={post} />
-              ) : (
-                <PostCard key={`local-${post.year}-${post.slug}`} post={post} />
-              ),
-            )}
-          </div>
-        </section>
-      </main>
+      <section aria-labelledby="writing-heading" className="pt-12 sm:pt-16">
+        <div className="flex items-baseline justify-between gap-4 border-b pb-3">
+          <h1 className="text-2xl leading-normal font-bold" id="writing-heading">
+            Writing
+          </h1>
+          <p className="font-mono text-[13px] text-subtle">{sortedPosts.length} posts</p>
+        </div>
+        <PostIndex posts={sortedPosts} />
+      </section>
     </>
   );
 };

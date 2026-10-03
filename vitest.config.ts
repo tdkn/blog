@@ -7,11 +7,13 @@ import remarkFrontmatter from "remark-frontmatter";
 import remarkMdxFrontmatter from "remark-mdx-frontmatter";
 import { defineConfig } from "vitest/config";
 
+import { rehypePrettyCodeOptions } from "./src/lib/code-highlight";
+
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [
     mdx({
-      rehypePlugins: [[rehypePrettyCode, { theme: "dracula-soft" }]],
+      rehypePlugins: [[rehypePrettyCode, rehypePrettyCodeOptions]],
       remarkPlugins: [remarkFrontmatter, [remarkMdxFrontmatter, { name: "frontmatter" }]],
     }),
     react(),

@@ -2,6 +2,7 @@ import { ImageResponse } from "next/og";
 
 import { fetchFont } from "~/lib/font";
 import { getAllPosts } from "~/lib/mdx";
+import { toTitleSegments } from "~/lib/title-segments";
 
 export const runtime = "nodejs";
 
@@ -16,7 +17,7 @@ export const GET = async (req: Request) => {
     return new Response(null, { status: 404 });
   }
 
-  const fontData = await fetchFont(post.title, "M PLUS Rounded 1c:wght@700");
+  const fontData = await fetchFont(post.title, "Noto Sans JP:wght@700");
 
   if (fontData === null) {
     throw new Error("Failed to resolve an OpenType font for OG image");
@@ -25,13 +26,12 @@ export const GET = async (req: Request) => {
   return new ImageResponse(
     <div
       style={{
-        alignItems: "center",
-        backgroundColor: "#fff",
+        backgroundColor: "#FAF9FC",
+        color: "#1E1B2E",
         display: "flex",
-        fontFamily: "M PLUS Rounded 1c",
-        fontWeight: "bold",
+        fontFamily: "Noto Sans JP",
+        fontWeight: 700,
         height: 630,
-        justifyContent: "center",
         position: "relative",
         width: 1200,
       }}
@@ -79,17 +79,34 @@ export const GET = async (req: Request) => {
       </span>
       <div
         style={{
-          fontSize: 50,
-          paddingLeft: 80,
-          paddingRight: 80,
+          bottom: 88,
+          display: "flex",
+          flexWrap: "wrap",
+          fontSize: 60,
+          left: 80,
+          lineHeight: 1.45,
+          position: "absolute",
+          right: 80,
         }}
       >
-        {post.title}
+        {toTitleSegments(post.title).map((segment, index) => (
+          <span
+            // oxlint-disable-next-line react/no-array-index-key -- Segments can repeat, and their order never changes.
+            key={index}
+            style={{
+              backgroundImage:
+                "linear-gradient(transparent 62%, #F6E3A5 62%, #F6E3A5 96%, transparent 96%)",
+              whiteSpace: "pre",
+            }}
+          >
+            {segment}
+          </span>
+        ))}
       </div>
     </div>,
     {
       emoji: "twemoji",
-      fonts: [{ data: fontData, name: "M PLUS Rounded 1c", style: "normal" }],
+      fonts: [{ data: fontData, name: "Noto Sans JP", style: "normal", weight: 700 }],
       height: 630,
       width: 1200,
     },

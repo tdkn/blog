@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronRightIcon, HouseIcon, SlidersHorizontalIcon, WrenchIcon } from "lucide-react";
+import { HouseIcon, SlidersHorizontalIcon, WrenchIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 
 import { CommandGroup, CommandItem } from "~/components/ui/command";
@@ -45,7 +45,6 @@ export const NavigationCommands = ({ setIsOpen }: NavigationCommandsProps) => {
     <CommandGroup heading="Navigation">
       {navigationItems.map((item) => (
         <CommandItem
-          className="py-2"
           key={item.id}
           keywords={[item.label, item.description]}
           onSelect={() => {
@@ -53,13 +52,8 @@ export const NavigationCommands = ({ setIsOpen }: NavigationCommandsProps) => {
           }}
           value={`${item.label} ${item.description}`}
         >
-          <div className="flex size-8 items-center justify-center rounded-lg bg-secondary text-secondary-foreground">
-            {item.icon}
-          </div>
-          <div className="flex-1">
-            <div className="font-medium">{item.label}</div>
-          </div>
-          <ChevronRightIcon className="opacity-50" />
+          {item.icon}
+          <span className="min-w-0 flex-1 truncate">{item.label}</span>
         </CommandItem>
       ))}
     </CommandGroup>

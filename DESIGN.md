@@ -14,6 +14,7 @@ colors:
   background: "#FAF9FC"
   surface: "#FFFFFF"
   surface-muted: "#F1F0F6"
+  surface-muted-strong: "#E6E5EE"
   border: "#DFDEE7"
   border-strong: "#8C8A98"
   text: "#1E1B2E"
@@ -35,6 +36,7 @@ colors:
   background-dark: "#12111C"
   surface-dark: "#1B1A26"
   surface-muted-dark: "#201E2C"
+  surface-muted-strong-dark: "#2A2838"
   border-dark: "#312F3E"
   border-strong-dark: "#6B697C"
   text-dark: "#E6E5EE"
@@ -275,6 +277,14 @@ components:
   code-block-dark:
     backgroundColor: "{colors.surface-muted-dark}"
     textColor: "{colors.text-dark}"
+  code-block-header:
+    backgroundColor: "{colors.surface-muted-strong}"
+    textColor: "{colors.text-muted}"
+    typography: "{typography.meta}"
+    height: 40px
+  code-block-header-dark:
+    backgroundColor: "{colors.surface-muted-strong-dark}"
+    textColor: "{colors.text-muted-dark}"
   code-line-highlight:
     backgroundColor: "{colors.primary-soft}"
     textColor: "{colors.text}"
@@ -371,7 +381,7 @@ components:
     typography: "{typography.label-md}"
     rounded: "{rounded.md}"
     height: 36px
-    padding: 0px 8px 0px 12px
+    padding: 0px 4px 0px 12px
   search-trigger-dark:
     backgroundColor: "{colors.surface-dark}"
     textColor: "{colors.text-muted-dark}"
@@ -491,10 +501,10 @@ these moments. A page full of markers marks nothing.
 
 ### Scope and status
 
-This file describes the target of the redesign, not the current implementation.
-The values in `src/styles/globals.css` are legacy and must not be read as
-intent. Iris `#6546C7` and Saffron `#F4D35E` are fixed, and so are the logo,
-favicon, and app icons (see Components and Iconography). Other values may be
+This file records the redesign's tokens and component behavior, mirrored in
+`src/styles/globals.css` and the components. Iris `#6546C7` and Saffron
+`#F4D35E` are fixed, and so are the logo, favicon, and app icons (see Components
+and Iconography). Other values may be
 tuned during implementation by editing this file first, as long as every pair
 in the contrast table still passes.
 
@@ -531,16 +541,17 @@ warm color on the page, which is why it can stay small and still be seen.
 
 ### Neutrals
 
-| Role            | Light   | Dark    | Use                                                                             |
-| --------------- | ------- | ------- | ------------------------------------------------------------------------------- |
-| `background`    | #FAF9FC | #12111C | Page canvas                                                                     |
-| `surface`       | #FFFFFF | #1B1A26 | Menus, inputs, secondary buttons                                                |
-| `surface-muted` | #F1F0F6 | #201E2C | Code, chips, `kbd`, hover fills                                                 |
-| `border`        | #DFDEE7 | #312F3E | Dividers and container outlines (decorative)                                    |
-| `border-strong` | #8C8A98 | #6B697C | Outlines that identify a control: inputs, checkboxes, secondary buttons (≥ 3:1) |
-| `text`          | #1E1B2E | #E6E5EE | Body text and headings                                                          |
-| `text-muted`    | #4F4D5F | #B7B5C4 | Summaries, profile text, secondary prose                                        |
-| `text-subtle`   | #686775 | #9593A2 | Dates, captions, placeholders, footer                                           |
+| Role                   | Light   | Dark    | Use                                                                             |
+| ---------------------- | ------- | ------- | ------------------------------------------------------------------------------- |
+| `background`           | #FAF9FC | #12111C | Page canvas                                                                     |
+| `surface`              | #FFFFFF | #1B1A26 | Menus, inputs, secondary buttons                                                |
+| `surface-muted`        | #F1F0F6 | #201E2C | Code, chips, `kbd`, hover fills                                                 |
+| `surface-muted-strong` | #E6E5EE | #2A2838 | Code block header band                                                          |
+| `border`               | #DFDEE7 | #312F3E | Dividers and container outlines (decorative)                                    |
+| `border-strong`        | #8C8A98 | #6B697C | Outlines that identify a control: inputs, checkboxes, secondary buttons (≥ 3:1) |
+| `text`                 | #1E1B2E | #E6E5EE | Body text and headings                                                          |
+| `text-muted`           | #4F4D5F | #B7B5C4 | Summaries, profile text, secondary prose                                        |
+| `text-subtle`          | #686775 | #9593A2 | Dates, captions, placeholders, footer                                           |
 
 The dark theme is the same paper at night, not an inversion. The background
 is a deep iris-black, and text is a soft lavender-white that avoids halation on
@@ -691,6 +702,7 @@ The scale is based on 4px: `2xs` 4 · `xs` 8 · `sm` 12 · `md` 16 · `lg` 24 ·
 - Paragraph spacing is 1em of the body size, so gaps scale with the text.
 - Space above an article `h2` is `2xl`, and below it is `sm`. A heading always
   sits closer to the text it introduces than to the text before it.
+  A heading at the start of the body has no extra top margin.
 - Space between major page regions (header, intro, index, footer) is `3xl` on
   desktop and `2xl` on mobile.
 - Horizontal page gutters are `gutter-mobile` (20px) and `gutter-desktop` (32px).
@@ -764,6 +776,8 @@ The scale is based on 4px: `2xs` 4 · `xs` 8 · `sm` 12 · `md` 16 · `lg` 24 ·
   with a 44px hit area.
 - Interactive targets are at least `touch-target` (44px) on touch devices. Small
   visible icons, such as 16px social icons, get padding up to that size.
+- A keyboard-visible skip link moves focus to the blog's main content. The
+  site header and footer sit outside that main landmark.
 
 ## Elevation & Depth
 
@@ -801,6 +815,24 @@ Small things are labels and large things are sheets. The radius follows size.
 - Do not use pill-shaped buttons or chips. Full rounding is reserved for the
   avatar.
 
+### Nested corners
+
+When a rounded element sits inside another, the outer radius equals the inner
+radius plus the padding between them, so the two curves stay concentric. A
+4px inset keeps both radii on the scale:
+
+| Outer     | Inset | Inner    | Where                                                          |
+| --------- | ----- | -------- | -------------------------------------------------------------- |
+| `lg` 12px | 4px   | `md` 8px | Command menu and its rows, code block band and its copy button |
+| `md` 8px  | 4px   | `sm` 4px | Theme control and its segments, search trigger and its `kbd`   |
+
+- Do not nest the same radius inside itself with padding between. An 8px
+  button inside an 8px container with a 4px gap looks pinched at the corners.
+- When the inset must change, change the inner radius with it instead of
+  reaching for an off-scale value. If the result falls below 2px, use `none`.
+- Focus outlines need no adjustment: browsers grow the outline radius by its
+  offset.
+
 ## Components
 
 Component names refer to the `components` tokens. Each dark variant overrides
@@ -817,18 +849,20 @@ only its colors.
 - The two gradient colors belong to the logo only. Do not reuse them in the UI;
   saffron and iris are the UI accents.
 - **`search-trigger`**: a `surface` button with a 1px `border-strong` outline,
-  the label "Search" in `text-muted`, and a `kbd` showing `⌘K`. On mobile it is
-  a 44px ghost icon button.
+  the label "Search" in `text-muted`, and a 28px `kbd` showing `⌘K`, inset 4px
+  from the right edge so its `sm` corners nest in the button's `md` corners. On
+  mobile it is a 44px ghost icon button.
 - The header contains only the logo and search. The theme control is in the
   footer and in the command menu.
 
 ### Home index
 
 - **Intro**: a 64px `avatar` with a 1px `border` ring, the name in `title-md`, a
-  one-sentence description in `body-sm` and `text-muted`, and social icons. Each
-  social icon is 16px, monochrome `text-subtle`, turns `text` on hover, and has
+  one-sentence Japanese description in `body-sm` and `text-muted`, and social
+  icons. Each social icon is 16px, monochrome `text-subtle`, turns `text` on hover, and has
   a 44px hit area.
-- **Section heading**: "Writing" in `headline-lg`, followed by a `divider`.
+- **Section heading**: "Writing" in `headline-lg`, with the post count in `meta`
+  and `text-subtle` on the right, followed by a `divider`.
 - **Post row**: the date in `meta-date`, the title in `post-row-title`, and an
   optional chip at the end. The whole row is one link. On hover or focus, the
   title gets the marker stroke (`marker-band` in light, `marker-bar-dark` in
@@ -857,8 +891,11 @@ only its colors.
   - Blockquotes have a 3px `border-strong` rule on the left, with text in
     `text-muted`.
   - Tables have a `label-md` header row in `text-muted`, `border` row dividers,
-    and right-aligned tabular numbers. They scroll horizontally inside their own
-    wrapper.
+    and tabular figures. Numeric columns are right-aligned through Markdown
+    column alignment. Tables scroll horizontally inside their own named,
+    keyboard-focusable wrapper.
+  - Long URLs and unbroken words wrap within the reading column. Code blocks
+    preserve their line breaks and scroll independently.
   - `<hr>` is a `divider` with `2xl` space above and below.
 - **Images**: full reading width, `lg` radius, 1px `border`. If the alt text
   should also be visible, show it below the image as a caption in `body-sm` and
@@ -872,16 +909,28 @@ only its colors.
 - **`code-inline`**: `surface-muted` fill, `sm` radius, `text` color. Do not
   color inline code with an accent. It is already distinct.
 - **`code-block`**: `surface-muted` fill, `lg` radius, `md` padding, no border.
-  An optional filename or language label sits at the top left in `meta` and
-  `text-subtle`. A copy button sits at the top right as a ghost icon button that
-  appears on hover and on focus within the block.
+- **`code-block-header`**: a 40px band across the top of every code block,
+  one tone deeper (`surface-muted-strong`) so the block reads as a labeled
+  sheet. The language label sits at the top left in `meta` and `text-muted`
+  (`text-subtle` drops below 4.5:1 on the band). Blocks without a language, or
+  marked `plaintext`, are labeled `text` so the band never starts empty. A
+  copy button sits at the top right, inset 4px from the top and right edges, as a
+  ghost button that appears on hover and on focus within the block. On touch
+  devices the button stays visible with a
+  44px hit area inside a 52px band. Copy failures remain visible with guidance
+  to select the code manually, and the button allows another attempt. The code
+  itself is a named, keyboard-focusable horizontal scroller.
+  The band stays neutral: it is chrome, not an annotation, so it never takes
+  iris or saffron.
 - **Highlighted lines** (`code-line-highlight`): a `primary-soft` fill plus a
   2px `link` bar on the left edge, so the highlight survives without color.
 - **Highlighted characters** (`code-chars-highlight`): the marker in code,
   using `highlight` / `highlight-dark`.
-- Syntax colors come from a light and a dark Shiki theme that switch with the
-  page theme. The block background always comes from `surface-muted`, not from
-  the Shiki theme.
+- Syntax colors come from Shiki's `github-light` and `github-dark-default`
+  themes, which switch with the page theme. Their comment colors fall below
+  4.5:1 on `surface-muted`, so comments are recolored to `text-subtle` /
+  `text-subtle-dark`. The block background always comes from `surface-muted`,
+  not from the Shiki theme.
 
 ### Callouts
 
@@ -900,15 +949,23 @@ stays in `text` / `text-dark`. There is no border and no left stripe.
 ### Search (command menu)
 
 - `command-menu` is 560px wide, centered at 20vh from the top, over
-  `command-menu-scrim`. On mobile it is full width with a `gutter-mobile` margin.
+  `command-menu-scrim`. On mobile it has `gutter-mobile` side margins and sits
+  16px from the top. Its height is capped by the dynamic viewport, with the
+  results scrolling inside the panel.
 - The input row is 48px tall with no visible border, separated from results by a
-  `divider`.
-- Result rows are 40px tall. The keyboard-selected row uses
-  `command-item-selected`. Post rows show the date in `meta` on the right.
+  `divider`. A visible 44px close button sits beside the input.
+- Result rows are at least 40px tall, or 44px on touch devices, inside 4px list
+  padding, so their `md` corners nest in the menu's `lg` corners. The keyboard-selected row uses
+  `command-item-selected`. Post titles wrap in full; dates sit below them on
+  mobile and in a separate column on desktop.
 - Empty state: 「"{query}" に一致する記事はありません」 in `body-sm` and
   `text-subtle`. Do not show an illustration.
 - The command menu also holds the theme actions: ライトテーマ, ダークテーマ, and
   システム設定に合わせる.
+- Closing the menu clears the query. Escape during Japanese text composition
+  remains available to the input method.
+- Focus moves to the input on opening and returns to the previous control on
+  dismissal.
 
 ### Controls
 
@@ -937,8 +994,9 @@ These are used mainly by the tools pages.
 
 `footer`: the copyright and the theme control, separated from the content by a
 `divider`. The theme control is a three-part segmented control (System · Light ·
-Dark). The selected segment has a `surface` fill and `text` color. The others
-are `text-subtle`.
+Dark) on a `surface-muted` track with 4px padding and `sm` segments. The
+selected segment has a `surface` fill and `text` color. The others are
+`text-subtle`.
 
 ## Motion
 
@@ -974,10 +1032,12 @@ overshoot.
 - **Social preview image** (`/api/og`, 1200×630): keep the logo SVG exactly as
   it is rendered today, including its `#252525` wordmark, at the top left. So
   that the logo stays legible, the background stays light: use `background`
-  (#FAF9FC). The title is `text`, Noto Sans JP 700 at 56–64px, at most three
-  lines, left aligned with 80px margins. Its last line carries the marker band
-  in `highlight`, the one saffron moment on the card. Noto Sans JP replaces the
-  current M PLUS Rounded for the title only.
+  (#FAF9FC). The title is `text`, Noto Sans JP 700 at 60px, at most three lines,
+  left aligned with 80px margins. Every title line carries the marker band in
+  `highlight`, the one saffron moment on the card. The OG renderer (Satori)
+  cannot break Japanese at phrase boundaries or paint a background per line, so
+  the title is laid out as wrapping phrase segments that each carry the band.
+  Noto Sans JP replaces the current M PLUS Rounded for the title only.
 - **Article images**: mostly 16:9 screenshots. Export them at 2× and give them
   descriptive Japanese alt text. Do not add decorative stock images.
 
@@ -1091,7 +1151,8 @@ Decisions that need the owner's call before or during implementation:
 - **Typeface check.** Confirm Atkinson Hyperlegible Next and Mono by setting
   two real articles side by side with the current system stack, on macOS and on
   Windows.
-- **Shiki theme pair.** Start with an off-the-shelf light/dark pair. Consider a
-  custom theme drawn from this palette (iris keywords, saffron-free) later.
+- **Shiki theme pair.** The GitHub pair with recolored comments is the starting
+  point. Consider a custom theme drawn from this palette (iris keywords,
+  saffron-free) later.
 - **Tools shell.** Decide whether tools pages share the blog header and footer
   or keep a standalone layout with the same tokens.

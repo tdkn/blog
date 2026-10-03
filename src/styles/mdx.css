@@ -1,21 +1,230 @@
 @reference "./globals.css";
 
-:not(pre) > code {
-  @apply inline-flex items-center rounded-md bg-muted px-1.5 text-muted-foreground;
-}
+@layer components {
+  .article-body {
+    font-size: 1.0625rem;
+    letter-spacing: 0.02em;
+    line-break: strict;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+  }
 
-[data-rehype-pretty-code-figure] code {
-  @apply grid min-w-full;
-}
+  .article-body > * {
+    margin-block: 0;
+  }
 
-[data-rehype-pretty-code-figure] [data-line] {
-  @apply px-4;
-}
+  .article-body > * + * {
+    margin-top: 1em;
+  }
 
-[data-rehype-pretty-code-figure] [data-highlighted-chars] {
-  @apply rounded-md bg-[#F1FA8C80] px-1 py-0.5;
-}
+  .article-body p {
+    text-wrap: pretty;
+  }
 
-[data-rehype-pretty-code-figure] [data-highlighted-line] {
-  @apply bg-[#424450];
+  .article-body :is(h2, h3, h4) {
+    font-feature-settings: "palt";
+    letter-spacing: 0;
+    scroll-margin-top: 2rem;
+    text-wrap: balance;
+    word-break: auto-phrase;
+  }
+
+  .article-body h2 {
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.5;
+    margin-top: 3rem;
+
+    @variant sm {
+      font-size: 1.5rem;
+    }
+  }
+
+  .article-body h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.6;
+    margin-top: 2.25rem;
+  }
+
+  .article-body h4 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.6;
+    margin-top: 2rem;
+  }
+
+  .article-body > :is(h2, h3, h4) + * {
+    margin-top: 0.75rem;
+  }
+
+  .article-body > :first-child {
+    margin-top: 0;
+  }
+
+  .article-body a:not([data-heading-anchor]) {
+    color: var(--link);
+    text-decoration-color: color-mix(in oklab, var(--link) 40%, transparent);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    transition: text-decoration-color 120ms var(--ease-soft);
+
+    &:hover {
+      text-decoration-color: var(--link);
+    }
+  }
+
+  .article-body strong {
+    font-weight: 700;
+  }
+
+  /* Browsers synthesize an oblique for Japanese, so emphasis never uses italics. */
+  .article-body em {
+    font-style: normal;
+    font-weight: 700;
+  }
+
+  .article-body :is(ul, ol) {
+    padding-left: 1.5em;
+  }
+
+  .article-body ul {
+    list-style-type: disc;
+  }
+
+  .article-body ol {
+    list-style-type: decimal;
+  }
+
+  .article-body li + li {
+    margin-top: 0.25em;
+  }
+
+  .article-body li::marker {
+    color: var(--subtle);
+  }
+
+  .article-body blockquote {
+    border-left: 3px solid var(--input);
+    color: var(--muted-foreground);
+    padding-left: 1em;
+  }
+
+  .article-body hr {
+    border: 0;
+    border-top: 1px solid var(--border);
+    margin-block: 3rem;
+  }
+
+  .article-body :not(pre) > code {
+    background-color: var(--muted);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+    letter-spacing: 0;
+    overflow-wrap: anywhere;
+    padding: 0.125em 0.375em;
+  }
+
+  .article-body kbd {
+    background-color: var(--muted);
+    border-radius: var(--radius-sm);
+    color: var(--muted-foreground);
+    font-family: var(--font-mono);
+    font-size: 0.8125em;
+    letter-spacing: 0;
+    padding: 0 0.25em;
+  }
+
+  .article-body > img {
+    border-radius: var(--radius-lg);
+    box-shadow: 0 0 0 1px var(--border);
+    filter: var(--image-filter);
+  }
+
+  .article-body table {
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0;
+    width: 100%;
+  }
+
+  .article-body :is(th, td) {
+    border-bottom: 1px solid var(--border);
+    padding: 0.5rem 0.75rem 0.5rem 0;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .article-body th {
+    color: var(--muted-foreground);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .article-body :is(th, td)[align="center"] {
+    text-align: center;
+  }
+
+  .article-body :is(th, td)[align="right"] {
+    text-align: right;
+  }
+
+  /* Code blocks: background from tokens, syntax colors from the light/dark Shiki pair. */
+  .article-body [data-rehype-pretty-code-figure] {
+    margin-top: 1.5em;
+  }
+
+  .article-body [data-rehype-pretty-code-figure] + * {
+    margin-top: 1.5em;
+  }
+
+  .article-body [data-rehype-pretty-code-title] {
+    color: var(--subtle);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    letter-spacing: 0;
+    margin-bottom: 0.25rem;
+  }
+
+  .article-body [data-rehype-pretty-code-figure] pre {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    letter-spacing: 0;
+    line-height: 1.75;
+    padding-block: 0.75rem 1rem;
+    tab-size: 2;
+  }
+
+  .article-body [data-rehype-pretty-code-figure] code {
+    display: grid;
+    min-width: 100%;
+  }
+
+  .article-body [data-line] {
+    padding-inline: 1rem;
+  }
+
+  .article-body [data-highlighted-line] {
+    background-color: var(--primary-soft);
+    box-shadow: inset 2px 0 var(--link);
+  }
+
+  .article-body [data-highlighted-chars] {
+    background-color: var(--highlight);
+    border-radius: 2px;
+    box-shadow: 0 0 0 2px var(--highlight);
+  }
+
+  .article-body code[data-theme*=" "],
+  .article-body code[data-theme*=" "] span {
+    color: var(--shiki-light);
+  }
+
+  .dark .article-body code[data-theme*=" "],
+  .dark .article-body code[data-theme*=" "] span {
+    color: var(--shiki-dark);
+  }
 }

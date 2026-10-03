@@ -4,128 +4,205 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Token values come from DESIGN.md. Edit DESIGN.md first, then mirror the change here. */
 @theme inline {
+  --font-sans:
+    var(--font-atkinson-next), "Hiragino Sans", "Noto Sans JP", "BIZ UDPGothic", meiryo, sans-serif;
+  --font-mono:
+    var(--font-atkinson-mono), ui-monospace, sfmono-regular, menlo, consolas, "BIZ UDGothic",
+    monospace;
   --font-heading: var(--font-sans);
-  --font-sans: ui-sans-serif, system-ui, -apple-system, blinkmacsystemfont, "Segoe UI", sans-serif;
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
-  --color-foreground: var(--foreground);
   --color-background: var(--background);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-soft: var(--primary-soft);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted-strong: var(--muted-strong);
+  --color-subtle: var(--subtle);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-soft: var(--destructive-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-border: var(--border);
+  --color-border-strong: var(--input);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-link: var(--link);
+  --color-saffron: var(--saffron);
+  --color-on-saffron: var(--on-saffron);
+  --color-highlight: var(--highlight);
+  --color-scrim: var(--scrim);
+  --shadow-overlay: var(--overlay-shadow);
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 12px;
+  --ease-soft: cubic-bezier(0.2, 0, 0, 1);
 }
 
 :root {
-  --background: oklch(99.2% 0.004 85deg);
-  --foreground: oklch(18% 0.012 80deg);
-  --card: oklch(100% 0 0deg);
-  --card-foreground: oklch(18% 0.012 80deg);
-  --popover: oklch(100% 0 0deg);
-  --popover-foreground: oklch(18% 0.012 80deg);
-  --primary: oklch(70% 0.16 58deg);
-  --primary-foreground: oklch(18% 0.012 80deg);
-  --secondary: oklch(96.5% 0.014 85deg);
-  --secondary-foreground: oklch(24% 0.018 80deg);
-  --muted: oklch(96.2% 0.008 85deg);
-  --muted-foreground: oklch(48% 0.016 80deg);
-  --accent: oklch(95.5% 0.028 82deg);
-  --accent-foreground: oklch(24% 0.018 80deg);
-  --destructive: oklch(57.7% 0.245 27.325deg);
-  --border: oklch(90.8% 0.01 82deg);
-  --input: oklch(90.8% 0.01 82deg);
-  --ring: oklch(70% 0.16 58deg);
-  --chart-1: oklch(87% 0 0deg);
-  --chart-2: oklch(55.6% 0 0deg);
-  --chart-3: oklch(43.9% 0 0deg);
-  --chart-4: oklch(37.1% 0 0deg);
-  --chart-5: oklch(26.9% 0 0deg);
-  --radius: 0.625rem;
-  --sidebar: oklch(98.5% 0 0deg);
-  --sidebar-foreground: oklch(14.5% 0 0deg);
-  --sidebar-primary: oklch(20.5% 0 0deg);
-  --sidebar-primary-foreground: oklch(98.5% 0 0deg);
-  --sidebar-accent: oklch(97% 0 0deg);
-  --sidebar-accent-foreground: oklch(20.5% 0 0deg);
-  --sidebar-border: oklch(92.2% 0 0deg);
-  --sidebar-ring: oklch(70.8% 0 0deg);
+  --background: #faf9fc;
+  --foreground: #1e1b2e;
+  --card: #fff;
+  --card-foreground: #1e1b2e;
+  --popover: #fff;
+  --popover-foreground: #1e1b2e;
+  --primary: #6546c7;
+  --primary-foreground: #fff;
+  --primary-hover: #5531b2;
+  --primary-soft: #edecff;
+  --secondary: #f1f0f6;
+  --secondary-foreground: #1e1b2e;
+  --muted: #f1f0f6;
+  --muted-foreground: #4f4d5f;
+  --muted-strong: #e6e5ee;
+  --subtle: #686775;
+  --accent: #edecff;
+  --accent-foreground: #1e1b2e;
+  --destructive: #b02a2d;
+  --destructive-soft: #ffe8e4;
+  --success: #007840;
+  --success-soft: #dff8e6;
+  --warning: #964e00;
+  --warning-soft: #ffecd9;
+  --border: #dfdee7;
+  --input: #8c8a98;
+  --ring: #6546c7;
+  --link: #6546c7;
+  --saffron: #f4d35e;
+  --on-saffron: #1e1b2e;
+  --highlight: #f6e3a5;
+  --mark: #f6e3a5;
+  --mark-foreground: #1e1b2e;
+  --marker: #f6e3a5;
+  --marker-height: 40%;
+  --scrim: #1e1b2e59;
+  --overlay-shadow: 0 16px 40px -12px #1e1b2e33, 0 2px 8px #1e1b2e14;
+  --image-filter: none;
+
+  color-scheme: light;
 }
 
 .dark {
-  --background: oklch(14.5% 0 0deg);
-  --foreground: oklch(98.5% 0 0deg);
-  --card: oklch(20.5% 0 0deg);
-  --card-foreground: oklch(98.5% 0 0deg);
-  --popover: oklch(20.5% 0 0deg);
-  --popover-foreground: oklch(98.5% 0 0deg);
-  --primary: oklch(92.2% 0 0deg);
-  --primary-foreground: oklch(20.5% 0 0deg);
-  --secondary: oklch(26.9% 0 0deg);
-  --secondary-foreground: oklch(98.5% 0 0deg);
-  --muted: oklch(26.9% 0 0deg);
-  --muted-foreground: oklch(70.8% 0 0deg);
-  --accent: oklch(26.9% 0 0deg);
-  --accent-foreground: oklch(98.5% 0 0deg);
-  --destructive: oklch(70.4% 0.191 22.216deg);
-  --border: oklch(100% 0 0deg / 10%);
-  --input: oklch(100% 0 0deg / 15%);
-  --ring: oklch(55.6% 0 0deg);
-  --chart-1: oklch(87% 0 0deg);
-  --chart-2: oklch(55.6% 0 0deg);
-  --chart-3: oklch(43.9% 0 0deg);
-  --chart-4: oklch(37.1% 0 0deg);
-  --chart-5: oklch(26.9% 0 0deg);
-  --sidebar: oklch(20.5% 0 0deg);
-  --sidebar-foreground: oklch(98.5% 0 0deg);
-  --sidebar-primary: oklch(48.8% 0.243 264.376deg);
-  --sidebar-primary-foreground: oklch(98.5% 0 0deg);
-  --sidebar-accent: oklch(26.9% 0 0deg);
-  --sidebar-accent-foreground: oklch(98.5% 0 0deg);
-  --sidebar-border: oklch(100% 0 0deg / 10%);
-  --sidebar-ring: oklch(55.6% 0 0deg);
+  --background: #12111c;
+  --foreground: #e6e5ee;
+  --card: #1b1a26;
+  --card-foreground: #e6e5ee;
+  --popover: #1b1a26;
+  --popover-foreground: #e6e5ee;
+  --primary-hover: #7559da;
+  --primary-soft: #2d2651;
+  --secondary: #201e2c;
+  --secondary-foreground: #e6e5ee;
+  --muted: #201e2c;
+  --muted-foreground: #b7b5c4;
+  --muted-strong: #2a2838;
+  --subtle: #9593a2;
+  --accent: #2d2651;
+  --accent-foreground: #e6e5ee;
+  --destructive: #ff9b93;
+  --destructive-soft: #3e1e1c;
+  --success: #72d699;
+  --success-soft: #12301e;
+  --warning: #f9aa60;
+  --warning-soft: #3a230c;
+  --border: #312f3e;
+  --input: #6b697c;
+  --ring: #aea4f9;
+  --link: #aea4f9;
+  --highlight: #50483f;
+
+  /* A highlighter cannot darken, so the dark theme marks with full saffron instead of a tint. */
+  --mark: #f4d35e;
+  --mark-foreground: #1e1b2e;
+  --marker: #f4d35e;
+  --marker-height: 0.125em;
+  --scrim: #05040a99;
+  --overlay-shadow: none;
+  --image-filter: brightness(0.92);
+
+  color-scheme: dark;
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
-  }
-
-  body {
-    @apply bg-background text-foreground;
+    @apply border-border outline-ring;
   }
 
   html {
     @apply font-sans antialiased;
+
+    text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+
+    line-height: 1.75;
+  }
+
+  ::selection {
+    background-color: var(--saffron);
+    color: var(--on-saffron);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  mark {
+    background-color: var(--mark);
+    color: var(--mark-foreground);
+    padding-inline: 0.1em;
+  }
+}
+
+@layer components {
+  /* The marker stroke: a saffron band drawn under text on hover or focus of the enclosing link. */
+  .marker {
+    @apply box-decoration-clone;
+
+    background-image: linear-gradient(var(--marker), var(--marker));
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    background-size: 0% var(--marker-height);
+  }
+
+  :where(a:focus-visible) .marker {
+    background-size: 100% var(--marker-height);
+    transition: background-size 200ms var(--ease-soft);
+  }
+
+  /* Touch screens keep :hover after a tap, so only real hover draws the stroke. */
+  @media (hover: hover) {
+    :where(a:hover) .marker {
+      background-size: 100% var(--marker-height);
+      transition: background-size 200ms var(--ease-soft);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
 }

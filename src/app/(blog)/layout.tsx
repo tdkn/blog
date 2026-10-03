@@ -4,13 +4,19 @@ import Script from "next/script";
 import { CommandMenu } from "~/components/command-menu";
 import { Footer } from "~/components/footer";
 import { Header } from "~/components/header";
+import { ThemeScript } from "~/components/theme-script";
 import { TooltipProvider } from "~/components/ui/tooltip";
 import { PostsProvider } from "~/contexts/posts-context";
+import { fontVariables } from "~/lib/fonts";
 
 import "~/styles/globals.css";
 
 export const viewport: Viewport = {
   initialScale: 1,
+  themeColor: [
+    { color: "#faf9fc", media: "(prefers-color-scheme: light)" },
+    { color: "#12111c", media: "(prefers-color-scheme: dark)" },
+  ],
   width: "device-width",
 };
 
@@ -47,7 +53,10 @@ export const generateMetadata = (): Metadata => ({
 });
 
 const RootLayout = ({ children }: { children: React.ReactNode }) => (
-  <html lang="ja">
+  <html className={fontVariables} lang="ja" suppressHydrationWarning>
+    <head>
+      <ThemeScript />
+    </head>
     <body>
       <Script id="gtm-init" strategy="afterInteractive">
         {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -70,9 +79,17 @@ const RootLayout = ({ children }: { children: React.ReactNode }) => (
 
       <TooltipProvider>
         <PostsProvider>
-          <div className="container mx-auto max-w-3xl px-4">
+          <a
+            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-5 focus:z-50 focus:rounded-md focus:bg-card focus:px-4 focus:py-3 focus:text-link focus:shadow-overlay"
+            href="#main-content"
+          >
+            本文へスキップ
+          </a>
+          <div className="mx-auto w-full max-w-[960px] px-5 sm:px-8">
             <Header />
-            {children}
+            <main id="main-content" tabIndex={-1}>
+              {children}
+            </main>
             <Footer />
           </div>
           <CommandMenu />
