@@ -26,7 +26,9 @@ export const generateMetadata = (): Metadata => ({
   },
   manifest: "/site.webmanifest",
   metadataBase: new URL(
-    process.env.NODE_ENV === "production" ? "https://tdkn.dev" : "http://localhost:3000",
+    process.env.NODE_ENV === "production"
+      ? "https://tdkn.dev"
+      : (process.env.PORTLESS_URL ?? "http://localhost:3000"),
   ),
   openGraph: {
     description: "Shun Tedokon's Personal Website",
